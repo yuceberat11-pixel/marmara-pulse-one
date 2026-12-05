@@ -1,0 +1,14 @@
+server {
+  listen ${PORT};
+  listen [::]:${PORT};
+  root /usr/share/nginx/html;
+  index index.html;
+  types { application/manifest+json webmanifest; }
+  gzip on;
+  gzip_types text/html application/javascript text/css application/json application/manifest+json;
+
+  location = /sw.js { add_header Cache-Control "no-cache"; add_header Service-Worker-Allowed "/"; }
+  location = /index.html { add_header Cache-Control "no-cache"; }
+  location = /manifest.webmanifest { add_header Cache-Control "no-cache"; }
+  location / { try_files $uri $uri/ /index.html; }
+}
